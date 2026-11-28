@@ -152,23 +152,25 @@
 
   /* Archive */
   .mm-archive-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  /* Archive slider — one monitor at a time: cover left, name / headline count / highlights right, arrows below */
+  /* Archive slider — one monitor at a time: cover left, name / highlights right, arrows below */
   .mm-arc-slide { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start; animation: mmArcIn .35s ease; }
   @keyframes mmArcIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
   .mm-arc-cover { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.12); background: var(--cream); aspect-ratio: 800 / 1159; transition: transform .25s ease, box-shadow .25s ease; }
   .mm-arc-cover:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
   .mm-arc-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .mm-arc-type { font-family: 'Courier Prime', monospace; font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--b); margin-bottom: 8px; }
-  .mm-arc-name { font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; color: rgb(43,43,43); line-height: 1.25; margin-bottom: 14px; }
-  .mm-arc-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-  .mm-arc-count { display: inline-flex; align-items: baseline; gap: 6px; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 7px 14px; font-family: 'Inter', sans-serif; font-size: .82rem; color: #666; }
-  .mm-arc-count strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; font-weight: 600; color: #1e6bb8; font-variant-numeric: tabular-nums; }
-  .mm-arc-hl { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .mm-arc-hl li { position: relative; padding-left: 18px; font-size: .86rem; line-height: 1.55; color: var(--ink); }
+  .mm-arc-name { font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; color: rgb(43,43,43); line-height: 1.25; margin-bottom: 18px; }
+  .mm-arc-hl { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .mm-arc-hl li { position: relative; padding-left: 18px; font-size: .9rem; line-height: 1.65; color: var(--ink); }
   .mm-arc-hl li::before { content: '➲'; position: absolute; left: 0; top: 0; color: #1e6bb8; font-size: .78rem; }
-  /* Only the first two highlights show until "View more" — keeps the text column level with the cover */
+  /* Only the first three highlights show until "View more" — keeps the text column level with the cover */
   .mm-arc-hl:not(.expanded) li.extra { display: none; }
-  .mm-arc-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  /* Collapsed highlights are capped at two lines so long ones never push past the cover; "View more" shows them in full */
+  @media (min-width: 681px) { .mm-arc-hl:not(.expanded) li:not(.extra) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; } }
+  /* Text column fills the cover's height, with the buttons sitting level with its bottom edge */
+  .mm-arc-cover { align-self: start; }
+  .mm-arc-body { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+  .mm-arc-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: auto; }
   .mm-arc-more { font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600; color: var(--b); background: none; border: none; padding: 8px 2px; cursor: pointer; }
   .mm-arc-more:hover { text-decoration: underline; }
   .mm-arc-pdf { display: inline-flex; align-items: center; gap: 7px; }
@@ -408,9 +410,9 @@
   </div>
 </div>
 
-<script src="/assets/data.js?v=5" defer></script>
-<script src="/assets/media-monitor-data.js?v=5" defer></script>
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/data.js?v=6" defer></script>
+<script src="/assets/media-monitor-data.js?v=6" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 <script>
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -744,7 +746,7 @@
     if (typeof WEEKLY_MM !== 'undefined') WEEKLY_MM.forEach(r => { rowByPdf[r[2]] = r; });
     const arcItems = WEEKS.map(w => ({ w, r: rowByPdf[w.pdf] })).filter(x => x.r);
     if (arcSlide && arcItems.length) {
-      const ARC_VISIBLE = 2;
+      const ARC_VISIBLE = 3;
       let aIdx = 0;
       const dots = document.getElementById('mmArcDots');
       document.getElementById('mmArcTotal').textContent = String(arcItems.length).padStart(2, '0');
@@ -755,10 +757,9 @@
         arcSlide.innerHTML = `
           <div class="mm-arc-slide">
             <a class="mm-arc-cover" href="${href}"><img src="/${esc(r[1])}" alt="${esc(r[0])} cover" loading="lazy"></a>
-            <div>
+            <div class="mm-arc-body">
               <div class="mm-arc-type">Weekly Media Monitor</div>
               <div class="mm-arc-name">${esc(w.dateRange)}</div>
-              <div class="mm-arc-meta"><span class="mm-arc-count"><strong>${w.totalHeadlines}</strong> headlines</span></div>
               <ul class="mm-arc-hl">${w.highlights.map((h, i) => `<li${i >= ARC_VISIBLE ? ' class="extra"' : ''}>${esc(h.text)}</li>`).join('')}</ul>
               <div class="mm-arc-actions">
                 <a class="btn-b mm-arc-pdf" href="${href}">View Monitor →</a>

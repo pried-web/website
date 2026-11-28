@@ -6,6 +6,199 @@
 function mmRows(rows) { return rows.map(([title, source, date, url]) => ({ title, source, date, url })); }
 
 const MEDIA_MONITOR_ISSUES = {
+  '2026-11-02': {
+    dateRange: "Nov 2nd, 2026 – Nov 8th, 2026",
+    pdf: "Weekly/Weekly Monitor - 02 Nov to 08 Nov 2026.pdf",
+    highlights: [
+      { category: "Coal", text: "Seeking federal cabinet approval to convert Unit-1 of the 660MW Jamshoro coal plant to 100 per cent Thar coal, K-Electric offers to manage the project, complete it in 18 months at 116.6 million dollars." },
+      { category: "Coal", text: "Thar coal development is expanding beyond power. Block-II capacity has increased from 7.6 million to 11.2 million tonnes per year, and the rail link to the national network is 68 per cent complete." },
+      { category: "Oil and Gas", text: "LNG carrier Al Mayeda is hit by unidentified objects near the Strait of Hormuz en route to Pakistan. The ship is diverted, raising the risk of delays and costly replacement imports." },
+      { category: "Energy and Finance", text: "The incremental electricity tariff for industrial and agricultural consumers is provisionally increased from 22.98 rupees to 25.30 rupees per unit from November 2026, with the final rate pending a cost review." },
+      { category: "Oil and Gas", text: "The federal government is to resume LPG imports via four state-owned firms. Discretionary quotas are replaced with open auctions and subsidised supply." },
+      { category: "Oil and Gas", text: "SNGPL reports an FY 2025-26 pre-tax profit of 34.656 billion rupees, up 42 per cent year on year, driven by lower gas losses and improved efficiency." }
+    ],
+    sectors: [
+      {
+        name: "Oil and Gas", pct: 54.10, color: "#1e6bb8",
+        headlines: mmRows([
+          ["Pakistan’s cooking gas crisis: a policy failure in the making", "Business Recorder", "2 November, 2026", "https://www.brecorder.com/news/40446935/pakistans-cooking-gas-crisis-a-policy-failure-in-the-making"],
+          ["Petrol pricing changes may cause refineries Rs49/litre loss", "Business Recorder", "2 November, 2026", "https://www.brecorder.com/news/40446992/petrol-pricing-changes-may-cause-refineries-rs49litre-loss"],
+          ["Pakistan-bound LNG tanker attacked", "Business Recorder", "2 November, 2026", "https://www.brecorder.com/news/40446987/pakistan-bound-lng-tanker-attacked"],
+          ["Govt decides to deregulate LPG pricing regime", "Business Recorder", "2 November, 2026", "https://www.brecorder.com/news/40446990/govt-decides-to-deregulate-lpg-pricing-regime"],
+          ["Petrol pricing revised to shield consumers", "Express Tribune", "2 November, 2026", "https://tribune.com.pk/story/2638173/petrol-pricing-revised-to-shield-consumers"],
+          ["LPG crisis grips Pakistan ahead of winter", "The News", "2 November, 2026", "https://www.thenews.pk/print/1446412-lpg-crisis-grips-pakistan-ahead-of-winter"],
+          ["Govt reduces diesel price by Rs7.76, petrol by Rs3.40 per litre", "Business Recorder", "2 November, 2026", "https://www.brecorder.com/news/40447068/govt-reduces-diesel-price-by-rs776-petrol-by-rs340-per-litre"],
+          ["Daily petrol price fluctuations", "Business Recorder", "3 November, 2026", "https://www.brecorder.com/news/40447093/daily-petrol-price-fluctuations"],
+          ["Refinery profit cut to shield public from petrol shock", "DAWN", "3 November, 2026", "https://www.dawn.com/news/2041755/refinery-profit-cut-to-shield-public-from-petrol-shock"],
+          ["Storage deficit", "DAWN", "3 November, 2026", "https://www.dawn.com/news/2041775/storage-deficit"],
+          ["Refineries to shoulder Rs15b fuel burden", "Express Tribune", "3 November, 2026", "https://tribune.com.pk/story/2638388/refineries-to-shoulder-rs15b-fuel-burden"],
+          ["Govt cuts diesel price by Rs7.76 per litre, petrol Rs3.40", "The News", "3 November, 2026", "https://www.thenews.pk/print/1446629-govt-cuts-diesel-price-by-rs7-76-per-litre-petrol-rs3-40"],
+          ["Against global prices, new formula keeps petrol price Rs15 lower: govt", "The News", "3 November, 2026", "https://www.thenews.pk/print/1446627-against-global-prices-new-formula-keeps-petrol-price-rs15-lower-govt"],
+          ["Govt unveils LPG policy as power costs set to rise", "DAWN", "4 November, 2026", "https://www.dawn.com/news/2041956/govt-unveils-lpg-policy-as-power-costs-set-to-rise"],
+          ["Refinery audit may cut prices by Rs50-40/litre", "DAWN", "4 November, 2026", "https://www.dawn.com/news/2041936/refinery-audit-may-cut-prices-by-rs40-50litre"],
+          ["PM vows uninterrupted energy supplies, shields consumers from Rs15 petrol hike", "Pakistan Today", "4 November, 2026", "https://www.pakistantoday.com.pk/2026/11/04/pm-vows-uninterrupted-energy-supplies-shields-consumers-from-rs15-petrol-hike"],
+          ["OMC sales recovery remains elusive", "Business Recorder", "5 November, 2026", "https://www.brecorder.com/news/40447473/omc-sales-recovery-remains-elusive"],
+          ["New LPG policy", "DAWN", "5 November, 2026", "https://www.dawn.com/news/2042256/new-lpg-policy"],
+          ["Petrol price down by Rs7.06, diesel by Rs3.71 per litre", "The News", "5 November, 2026", "https://www.thenews.pk/print/1447022-petrol-price-down-by-rs7-06-diesel-by-rs3-71-per-litre"],
+          ["Govt seeks spot LNG cargoes for December-January", "The News", "5 November, 2026", "https://www.thenews.pk/print/1446856-govt-seeks-spot-lng-cargoes-for-december-january"],
+          ["Denying fuel relief to registered beneficiaries: PM threatens to cancel licences of petrol pumps", "Business Recorder", "6 November, 2026", "https://www.brecorder.com/news/40447687/denying-fuel-relief-to-registered-beneficiaries-pm-threatens-to-cancel-licences-of-petrol-pumps"],
+          ["Are the gas companies going concerns?", "Business Recorder", "6 November, 2026", "https://www.brecorder.com/news/40447631/are-the-gas-companies-going-concerns"],
+          ["Pumps not honouring fuel subsidy will face action: PM", "DAWN", "6 November, 2026", "https://www.dawn.com/news/2042487/pumps-not-honouring-fuel-subsidy-will-face-action-pm"],
+          ["Talks with govt on petroleum levy in final stages: Jamaat-i-Islami", "DAWN", "6 November, 2026", "https://www.dawn.com/news/2042480/talks-with-govt-on-petroleum-levy-in-final-stages-jamaat-i-islami"],
+          ["Defiant petrol pumps face licence axe", "Express Tribune", "6 November, 2026", "https://tribune.com.pk/story/2638912/defiant-petrol-pumps-face-licence-axe"],
+          ["Petrol price cut by Rs9.41, diesel by Rs5.56 per litre", "Pakistan Today", "6 November, 2026", "https://www.pakistantoday.com.pk/2026/11/06/petrol-price-cut-by-rs941-diesel-by-rs556-per-litre"],
+          ["Govt to auction 90% of indigenous LPG production under new mechanism", "Business Recorder", "7 November, 2026", "https://www.brecorder.com/news/40447888/govt-to-auction-90-of-indigenous-lpg-production-under-new-mechanism"],
+          ["SNGPL posts highest-ever profit before levy, income tax of Rs34,656m", "Business Recorder", "7 November, 2026", "https://www.brecorder.com/news/40447847/sngpl-posts-highest-ever-profit-before-levy-income-tax-of-rs34656m"],
+          ["SNGPL earns Rs14.8bn", "DAWN", "7 November, 2026", "https://www.dawn.com/news/2042684/sngpl-earns-rs148bn"],
+          ["Fair LPG pricing, availability govt priority, says Ali Pervaiz Malik", "Express Tribune", "7 November, 2026", "https://tribune.com.pk/story/2639130/fair-lpg-pricing-availability-government-priority-says-ali-pervaiz-malik"],
+          ["Govt chalks out framework to ensure transparent LPG sales", "The News", "7 November, 2026", "https://www.thenews.pk/story/1447475-govt-chalks-out-framework-to-ensure-transparent-lpg-sales"],
+          ["Petroleum rates in Pakistan today", "The News", "7 November, 2026", "https://www.thenews.pk/story/1427144-petroleum-rates-in-pakistan-today"],
+          ["Govt reserves 10pc of local LPG for state-owned firms", "DAWN", "8 November, 2026", "https://www.dawn.com/news/2042903/govt-reserves-10pc-of-local-lpg-for-state-owned-firms"]
+        ])
+      },
+      {
+        name: "Energy and Finance", pct: 22.95, color: "#8fbbe4",
+        headlines: mmRows([
+          ["Power subsidy ending", "Business Recorder", "2 November, 2026", "https://www.brecorder.com/news/40446932/power-subsidy-ending"],
+          ["New power reforms", "DAWN", "2 November, 2026", "https://www.dawn.com/news/2041492/new-power-reforms"],
+          ["Nepra closes legal proceedings against Saif Power", "Business Recorder", "3 November, 2026", "https://www.brecorder.com/news/40447155/nepra-closes-legal-proceedings-against-saif-power"],
+          ["220kV transmission line energised", "Express Tribune", "3 November, 2026", "https://tribune.com.pk/story/2638317/220kv-transmission-line-energised"],
+          ["Discos seek positive QTA adjustment of Rs1.34/kWh", "Business Recorder", "6 November, 2026", "https://www.brecorder.com/news/40447680/discos-seek-positive-qta-adjustment-of-rs134kwh"],
+          ["Govt wastes Rs3.5tr yearly on energy imports", "DAWN", "6 November, 2026", "https://www.dawn.com/news/2042457/govt-wastes-rs35tr-yearly-on-energy-imports"],
+          ["Discos seek Rs23.3bn power tariff hike for July-Sept quarter", "The News", "6 November, 2026", "https://www.thenews.pk/print/1447171-discos-seek-rs23-3bn-power-tariff-hike-for-july-sept-quarter"],
+          ["Nepra raises incremental power tariff to Rs25.30 per unit for industrial, agricultural consumers", "Business Recorder", "7 November, 2026", "https://www.brecorder.com/news/40447885/nepra-raises-incremental-power-tariff-to-rs2530-per-unit-for-industrial-agricultural-consumers"],
+          ["Nepra approves Rs2.3673 per unit FCA for September", "Business Recorder", "7 November, 2026", "https://www.brecorder.com/news/40447884/nepra-approves-rs23673-per-unit-fca-for-september"],
+          ["SDPI conference: pro-people reforms, empowered LGs, progressive tax structures urged", "Business Recorder", "7 November, 2026", "https://www.brecorder.com/news/40447836/sdpi-conference-pro-people-reforms-empowered-lgs-progressive-tax-structures-urged"],
+          ["Nepra raises special industrial tariff to Rs25.30 per unit despite dissent", "DAWN", "7 November, 2026", "https://www.dawn.com/news/2042708/nepra-raises-special-industrial-tariff-to-rs2530-per-unit-despite-dissent"],
+          ["Nepra notifies Rs2.36 per unit hike in electricity price", "Express Tribune", "7 November, 2026", "https://tribune.com.pk/story/2639122/nepra-notifies-rs236-per-unit-hike-in-electricity-price"],
+          ["Tariff hike applies only to package beneficiaries", "DAWN", "8 November, 2026", "https://www.dawn.com/news/2042913/tariff-hike-applies-only-to-package-beneficiaries"],
+          ["Final tariff relief decision after review", "Express Tribune", "8 November, 2026", "https://tribune.com.pk/story/2639199/final-tariff-relief-decision-after-review"]
+        ])
+      },
+      {
+        name: "Climate Change", pct: 13.11, color: "#b3cfea",
+        headlines: mmRows([
+          ["Climate diagnosis", "DAWN", "2 November, 2026", "https://www.dawn.com/news/2041509/climate-diagnosis"],
+          ["Climate change a multi-layered crisis, says Senator Sherry Rehman", "DAWN", "3 November, 2026", "https://www.dawn.com/news/2041712/climate-change-a-multi-layered-crisis-says-senator-sherry-rehman"],
+          ["Pakistan has a climate invoice", "The News", "3 November, 2026", "https://www.thenews.pk/print/1446467-pakistan-has-a-climate-invoice"],
+          ["Climate finance must protect vulnerable communities: SBP", "DAWN", "4 November, 2026", "https://www.dawn.com/news/2041933/climate-finance-must-protect-vulnerable-communities-sbp"],
+          ["Climate finance must go beyond green investment", "Express Tribune", "4 November, 2026", "https://tribune.com.pk/story/2638498/climate-finance-must-go-beyond-green-investment"],
+          ["Swat basin faces over 5C warming by century’s end", "DAWN", "5 November, 2026", "https://www.dawn.com/news/2042214/swat-basin-faces-over-5c-warming-by-centurys-end"],
+          ["Evolving climate architecture", "DAWN", "5 November, 2026", "https://www.dawn.com/news/2042262/evolving-climate-architecture"],
+          ["How consensus became a veto on climate action", "Express Tribune", "8 November, 2026", "https://tribune.com.pk/story/2639270/how-consensus-became-a-veto-on-climate-action"]
+        ])
+      },
+      {
+        name: "Renewable Energy", pct: 6.56, color: "#5b9ad4",
+        headlines: mmRows([
+          ["Auto parts industry in panic over new energy vehicle policy", "DAWN", "2 November, 2026", "https://www.dawn.com/news/2041493/auto-parts-industry-in-panic-over-new-energy-vehicle-policy"],
+          ["Airlink launches AirV, enters Pakistan’s EV industry", "Business Recorder", "5 November, 2026", "https://www.brecorder.com/news/40447540/airlink-launches-airv-enters-pakistans-ev-industry"],
+          ["Govt launches auto policy with focus on cheaper vehicles, EVs", "The News", "7 November, 2026", "https://www.thenews.pk/story/1447477-govt-launches-auto-policy-with-focus-on-cheaper-vehicles-evs"],
+          ["Solar power an uphill task in G-B", "Express Tribune", "8 November, 2026", "https://tribune.com.pk/story/2639260/solar-power-an-uphill-task-in-g-b"]
+        ])
+      },
+      {
+        name: "Coal", pct: 3.28, color: "#0f3f70",
+        headlines: mmRows([
+          ["660MW Jamshoro coal power project: KE seeks cabinet approval for 100pc Thar coal conversion", "Business Recorder", "2 November, 2026", "https://www.brecorder.com/news/40446989/660mw-jamshoro-coal-power-project-ke-seeks-cabinet-approval-for-100pc-thar-coal-conversion"],
+          ["Thar coal being developed beyond power generation: Sharjeel", "Business Recorder", "7 November, 2026", "https://www.brecorder.com/news/40447815/thar-coal-being-developed-beyond-power-generation-sharjeel"]
+        ])
+      }
+    ]
+  },
+  '2026-10-26': {
+    dateRange: "Oct 26th, 2026 – Nov 1st, 2026",
+    pdf: "Weekly/Weekly Monitor - 26 Oct to 01 Nov 2026.pdf",
+    highlights: [
+      { category: "Energy and Finance", text: "Minister Awais Leghari plans to scrap the six-month penalty for crossing 200 units. Tariffs would shift from slabs to income-based subsidies, with the protected limit possibly raised to 250 units." },
+      { category: "Energy and Finance", text: "Privatisation Adviser Muhammad Ali announces that FESCO, GEPCO and IESCO will be privatised in the first quarter of 2027. Due diligence is underway, and bidding follows investor consultations." },
+      { category: "Renewable Energy", text: "The World Bank and GOGLA estimate that 11.4 billion dollars is required over four years for off-grid solar, including 1.3 billion dollars annually in grants and subsidies." },
+      { category: "Renewable Energy", text: "PRIED’s Usama Usman urges NEPRA to allow peer-to-peer solar sharing via virtual power plants and community grids to cut costs and ease grid pressure." },
+      { category: "Oil and Gas", text: "Energas, a Lucky Group and Qatar Energy joint venture, pulls out of its Port Qasim LNG project, citing policy changes and weak demand. It is seeking a 2 million dollar fee refund." }
+    ],
+    sectors: [
+      {
+        name: "Oil and Gas", pct: 54.55, color: "#1e6bb8",
+        headlines: mmRows([
+          ["Keeping lights on gets pricier by the day", "Business Recorder", "26 October, 2026", "https://www.brecorder.com/news/40445894/keeping-lights-on-gets-pricier-by-the-day"],
+          ["Pakistan boosts sea LPG imports amid land cuts", "Express Tribune", "26 October, 2026", "https://tribune.com.pk/story/2636928/pakistan-boosts-sea-lpg-imports-amid-land-cuts"],
+          ["LPG distributors end strike after talks with admin", "The News", "26 October, 2026", "https://www.thenews.pk/print/1445104-lpg-distributors-end-strike-after-talks-with-admin"],
+          ["LPG prices may fall further as Pakistan-Iran supplies resume", "Pakistan Today", "26 October, 2026", "https://www.pakistantoday.com.pk/2026/10/26/lpg-prices-may-fall-further-as-pakistan-iran-supplies-resume"],
+          ["Govt increases diesel price by Rs2.16, petrol by Rs1.54 per litre", "Business Recorder", "27 October, 2026", "https://www.brecorder.com/news/40446006/govt-increases-diesel-price-by-rs216-petrol-by-rs154-per-litre"],
+          ["Energas pulls the plug on plan for Port Qasim LNG terminal", "DAWN", "27 October, 2026", "https://www.dawn.com/news/2040127/energas-pulls-the-plug-on-plan-for-port-qasim-lng-terminal"],
+          ["Diesel price up by Rs2.16, petrol by Rs1.54 per litre", "The News", "27 October, 2026", "https://www.thenews.pk/print/1445388-diesel-price-up-by-rs2-16-petrol-by-rs1-54-per-litre"],
+          ["Govt cuts petrol price by Rs3.19, hikes diesel by Rs2.25 per litre", "Business Recorder", "27 October, 2026", "https://www.brecorder.com/news/40446155/govt-cuts-petrol-price-by-rs319-hikes-diesel-by-rs225-per-litre"],
+          ["Pakistan Petroleum Ltd earns Rs99bn profit, makes 11 discoveries", "DAWN", "28 October, 2026", "https://www.dawn.com/news/2040339/pakistan-petroleum-ltd-earns-rs99bn-profit-makes-11-discoveries"],
+          ["PM sets fuel relief process in motion", "Express Tribune", "28 October, 2026", "https://tribune.com.pk/story/2637297/pm-sets-fuel-relief-process-in-motion"],
+          ["Govt, JI form joint panel on fuel relief, levy cut as Islamabad March looms", "Pakistan Today", "28 October, 2026", "https://www.pakistantoday.com.pk/2026/10/28/govt-ji-form-joint-panel-on-fuel-relief-levy-cut-as-islamabad-march-looms"],
+          ["Govt hikes petrol price by Rs1.85, diesel by Rs1.75 per litre", "Business Recorder", "28 October, 2026", "https://www.brecorder.com/news/40446337/govt-hikes-petrol-price-by-rs185-diesel-by-rs175-per-litre"],
+          ["A cylinder that should cost Rs 3,300 is selling for Rs 6,300", "Business Recorder", "29 October, 2026", "https://www.brecorder.com/news/40446384/a-cylinder-that-should-cost-rs-3300-is-selling-for-rs-6300"],
+          ["Pakistan, Qatar close to revised LNG deal", "Express Tribune", "29 October, 2026", "https://tribune.com.pk/story/2637499/pakistan-qatar-close-to-revised-lng-deal"],
+          ["LPG: crisis beyond prices", "Business Recorder", "30 October, 2026", "https://www.brecorder.com/news/40446592/lpg-crisis-beyond-prices"],
+          ["Pakistan offers tax-free oil storage facilities to KSA", "Business Recorder", "30 October, 2026", "https://www.brecorder.com/news/40446679/pakistan-offers-tax-free-oil-storage-facilities-to-ksa"],
+          ["Petrol price kept unchanged, HSD’s hiked by 85 paise", "Business Recorder", "30 October, 2026", "https://www.brecorder.com/news/40446603/petrol-price-kept-unchanged-hsds-hiked-by-85-paise"],
+          ["Pakistan State Oil profit jumps to Rs25.56bn", "DAWN", "30 October, 2026", "https://www.dawn.com/news/2040851/pakistan-state-oil-profit-jumps-to-rs2556bn"],
+          ["Disrupted LPG supply", "DAWN", "30 October, 2026", "https://www.dawn.com/news/2040896/disrupted-lpg-supply"],
+          ["Govt stands firm on petroleum levy", "Express Tribune", "30 October, 2026", "https://tribune.com.pk/story/2637689/govt-stands-firm-on-petroleum-levy"],
+          ["Petroleum levy problem", "Pakistan Today", "30 October, 2026", "https://www.pakistantoday.com.pk/2026/10/30/petroleum-levy-problem"],
+          ["Petrol price maintained, HSD’s hiked by Rs2.29", "Business Recorder", "31 October, 2026", "https://www.brecorder.com/news/40446763/petrol-price-maintained-hsds-hiked-by-rs229"],
+          ["Ogra raises October RLNG prices", "Business Recorder", "31 October, 2026", "https://www.brecorder.com/news/40446735/ogra-raises-october-rlng-prices"],
+          ["OGDCL reports 53pc profit surge in 1QFY27 YoY", "Business Recorder", "31 October, 2026", "https://www.brecorder.com/news/40446731/ogdcl-reports-53pc-profit-surge-in-1qfy27-yoy"],
+          ["Bill for quarterly gas price adjustments tabled in Senate", "DAWN", "31 October, 2026", "https://www.dawn.com/news/2041108/bill-for-quarterly-gas-price-adjustments-tabled-in-senate"],
+          ["Islamabad, Riyadh explore strategic oil storage venture", "DAWN", "31 October, 2026", "https://www.dawn.com/news/2041113/islamabad-riyadh-explore-strategic-oil-storage-venture"],
+          ["Ogra raises RLNG rates sharply for October", "DAWN", "31 October, 2026", "https://www.dawn.com/news/2041090/ogra-raises-rlng-rates-sharply-for-october"],
+          ["OGRA raises Oct RLNG prices by up to 15.27%", "Express Tribune", "31 October, 2026", "https://tribune.com.pk/story/2637891/ogra-raises-oct-rlng-prices-by-up-to-1527"],
+          ["LPG price twice the official rate in open market", "DAWN", "1 November, 2026", "https://www.dawn.com/news/2041321/lpg-price-twice-the-official-rate-in-open-market"],
+          ["Refineries to sell petrol ‘below cost’", "Express Tribune", "1 November, 2026", "https://tribune.com.pk/story/2637979/refineries-to-sell-petrol-below-cost"]
+        ])
+      },
+      {
+        name: "Energy and Finance", pct: 25.45, color: "#8fbbe4",
+        headlines: mmRows([
+          ["Power supply chains face a new test", "Express Tribune", "26 October, 2026", "https://tribune.com.pk/story/2636903/power-supply-chains-face-a-new-test"],
+          ["IPPs given deadline to restore RTUs", "Business Recorder", "27 October, 2026", "https://www.brecorder.com/news/40446075/ipps-given-deadline-to-restore-rtus"],
+          ["Power tariff for 200 units to go: New targeted subsidy system being worked out: Leghari", "Business Recorder", "28 October, 2026", "https://www.brecorder.com/news/40446252/power-tariff-for-200-units-to-go-new-targeted-subsidy-system-being-worked-out-leghari"],
+          ["EPQL urges Nepra, CPPA-G to process invoices under PPA", "Business Recorder", "28 October, 2026", "https://www.brecorder.com/news/40446239/epql-urges-nepra-cppa-g-to-process-invoices-under-ppa"],
+          ["‘72% of Karachi feeders free of loadshedding’", "Express Tribune", "28 October, 2026", "https://tribune.com.pk/story/2637276/72-of-karachi-feeders-free-of-loadshedding"],
+          ["World Bank report puts $11.4bn price on off-grid solar", "The News", "28 October, 2026", "https://www.thenews.pk/print/1445410-world-bank-report-puts-11-4bn-price-on-off-grid-solar"],
+          ["Power supply continuity to customers Iesco priority", "The News", "28 October, 2026", "https://www.thenews.pk/print/1445467-power-supply-continuity-to-customers-iesco-priority"],
+          ["HUBC powers ahead as profits climb", "Business Recorder", "29 October, 2026", "https://www.brecorder.com/news/40446401/hubc-powers-ahead-as-profits-climb"],
+          ["$727 million KP energy project underperforms", "DAWN", "29 October, 2026", "https://www.dawn.com/news/2040570/727-million-kp-energy-project-underperforms"],
+          ["Power division, industry seek fuel levy cut to ease power costs", "DAWN", "30 October, 2026", "https://www.dawn.com/news/2040871/power-division-industry-seek-fuel-levy-cut-to-ease-power-costs"],
+          ["Pakistan plans to privatise three DISCOs in first quarter of 2027: adviser", "Business Recorder", "31 October, 2026", "https://www.brecorder.com/news/40446814/pakistan-plans-to-privatise-three-discos-in-first-quarter-of-2027-adviser"],
+          ["The politics of free electricity", "DAWN", "31 October, 2026", "https://www.dawn.com/news/2041139/the-politics-of-free-electricity"],
+          ["National Grid Co plans to issue Rs100b Sukuk", "Express Tribune", "31 October, 2026", "https://tribune.com.pk/story/2637865/national-grid-co-plans-to-issue-rs100b-sukuk"],
+          ["Three DISCOs to go under the hammer in 2027 Q1", "Express Tribune", "1 November, 2026", "https://tribune.com.pk/story/2637998/three-discos-to-go-under-the-hammer-in-2027-q1"]
+        ])
+      },
+      {
+        name: "Climate Change", pct: 10.91, color: "#b3cfea",
+        headlines: mmRows([
+          ["Dormant green fund revived", "DAWN", "27 October, 2026", "https://www.dawn.com/news/2040063/dormant-green-fund-revived"],
+          ["Widening climate gap", "Express Tribune", "28 October, 2026", "https://tribune.com.pk/story/2637247/widening-climate-gap"],
+          ["A test for COP31", "The News", "28 October, 2026", "https://www.thenews.pk/print/1445430-a-test-for-cop31"],
+          ["Climate change must be declared ‘global health emergency’: Lancet study", "The News", "29 October, 2026", "https://www.thenews.pk/print/1445695-climate-change-must-be-declared-global-health-emergency-lancet-study"],
+          ["Pakistan’s climate defences under scrutiny amid Lancet warning", "DAWN", "30 October, 2026", "https://www.dawn.com/news/2040864/pakistans-climate-defences-under-scrutiny-amid-lancet-warning"],
+          ["WHY DOES OUR CLIMATE RESPONSE COLLAPSE?", "Express Tribune", "1 November, 2026", "https://tribune.com.pk/story/2637973/why-does-our-climate-response-collapse"]
+        ])
+      },
+      {
+        name: "Renewable Energy", pct: 7.27, color: "#5b9ad4",
+        headlines: mmRows([
+          ["Textile giant Gul Ahmed approves acquisition of 43.75 acres, renewable energy projects", "Business Recorder", "26 October, 2026", "https://www.brecorder.com/news/40445960/textile-giant-gul-ahmed-approves-acquisition-of-4375-acres-renewable-energy-projects"],
+          ["Global energy investments to reach $3.4tr in 2026", "The News", "26 October, 2026", "https://www.thenews.pk/print/1445207-global-energy-investments-to-reach-3-4tr-in-2026"],
+          ["Turning solar boom into a shared resource", "Business Recorder", "27 October, 2026", "https://www.brecorder.com/news/40446151/turning-solar-boom-into-a-shared-resource"],
+          ["Swat district courts go solar, get water filtration plants", "The News", "30 October, 2026", "https://www.thenews.pk/print/1445831-swat-district-courts-go-solar-get-water-filtration-plants"]
+        ])
+      },
+      {
+        name: "Coal", pct: 1.82, color: "#0f3f70",
+        headlines: mmRows([
+          ["Another Shangla youth dies in coal mine", "Express Tribune", "26 October, 2026", "https://tribune.com.pk/story/2636964/another-shangla-youth-dies-in-coal-mine"]
+        ])
+      }
+    ]
+  },
   '2026-10-19': {
     dateRange: "Oct 19th, 2026 – Oct 25th, 2026",
     pdf: "Weekly/Weekly Monitor - 19 Oct to 25 Oct 2026.pdf",
@@ -631,10 +824,11 @@ const MEDIA_MONITOR_ISSUES = {
   }
 };
 
-/* The latest five weekly issues, newest first — these get the "Compare" options and the
-   archive slider on the detail page. When a new issue lands: add its entry to
-   MEDIA_MONITOR_ISSUES above, put its slug at the front here and drop the last slug.
-   The detail page is still in progress and is NOT linked from the public listing: WEEKLY_MM
-   rows in data.js have no 4th "slug" item, so cards open the PDF. Add the slug there only
-   when the new UI goes live. */
-const MEDIA_MONITOR_LATEST = ['2026-10-19', '2026-10-12', '2026-10-05', '2026-09-28', '2026-09-21'];
+/* The weekly issues that have a live detail page, newest first – these get the "Compare"
+   options and the archive slider on the detail page. When a new issue lands: add its entry to
+   MEDIA_MONITOR_ISSUES above, put its slug at the front here, and add the slug as the 4th item
+   of its WEEKLY_MM row in data.js so the Media Monitors page links to the detail page. */
+const MEDIA_MONITOR_LATEST = [
+  '2026-11-02', '2026-10-26', '2026-10-19', '2026-10-12',
+  '2026-10-05', '2026-09-28', '2026-09-21', '2026-09-14'
+];
