@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — PRIED</title>
+<meta name="description" content="A blog from the Policy Research Institute for Equitable Development (PRIED).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/mono.png">
+<link rel="apple-touch-icon" href="/mono.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+  /* ── BLOG detail — page-scoped styles ── */
+  #page-blog { overflow-x: hidden; }
+  /* Everything shares the cover image's column, so left and right edges line up */
+  #page-blog .page-hero, .bd, .bd-figure, .bd-related { max-width: 980px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+  #page-blog .page-hero { padding-bottom: 0; }
+  .bd { padding-bottom: 56px; }
+  .bd h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; line-height: 1.15; color: var(--ink); margin: 10px 0 12px; }
+  .bd-by { font-size: .92rem; color: var(--mid); margin-bottom: 24px; }
+  .bd-by strong { color: var(--ink); font-weight: 600; }
+  .bd-figure { margin-top: 0; margin-bottom: 28px; }
+  .bd-figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: var(--cream); }
+  .bd-figure figcaption { font-size: .76rem; color: var(--mid); margin-top: 8px; text-align: right; }
+  .bd-body p { font-size: 1.04rem; line-height: 1.85; color: var(--ink); margin: 0 0 22px; }
+  .bd-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; line-height: 1.25; color: var(--ink); margin: 40px 0 16px; }
+  .bd-author { margin-top: 40px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 24px; }
+  .bd-author .bl-meta { margin-bottom: 10px; }
+  .bd-author p { font-size: .9rem; line-height: 1.7; color: var(--mid); margin: 0; }
+  .bd-related { padding-bottom: 72px; }
+  .bd-related-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--rule); padding-top: 32px; margin-bottom: 24px; }
+  .bd-related-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--ink); margin: 0; }
+  .bd-related-head a { font-size: .82rem; font-weight: 600; color: var(--b); }
+  @media (max-width: 680px) {
+    #page-blog .page-hero, .bd, .bd-figure, .bd-related { padding-left: 20px; padding-right: 20px; }
+    .bd-related { padding-bottom: 56px; }
+    .bd-figure img { aspect-ratio: 4 / 3; }
+  }
+
+  .bl-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+  .bl-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+  .bl-card-img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--cream); }
+  .bl-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bl-card-body { display: flex; flex-direction: column; gap: 10px; padding: 22px; flex: 1; }
+  .bl-meta { font-family: 'Courier Prime', monospace; font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--b); }
+  .bl-card h2, .bl-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; line-height: 1.2; color: var(--ink); margin: 0; }
+  .bl-card p { font-size: .88rem; line-height: 1.65; color: var(--mid); margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .bl-more { margin-top: auto; padding-top: 6px; font-size: .82rem; font-weight: 600; color: var(--b); }
+  .bl-grid { display: grid; grid-template-columns: repeat(auto-fill, 316px); gap: 28px; }
+  @media (max-width: 680px) { .bl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">
+    <a href="/" style="display:flex;align-items:center;"><img class="nav-logo" src="/Pried Logo Blue-01.png" alt="PRIED Logo"></a>
+  </div>
+  <ul class="nav-links">
+    <li class="nav-item-dropdown">
+      <a href="/#about" class="dropdown-trigger">About Us <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/team">Team</a></li>
+      </ul>
+    </li>
+    <li><a href="/#pillars">Our Work</a></li>
+    <li class="nav-item-dropdown">
+      <a href="/studies" class="dropdown-trigger">Publications <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/studies">Studies</a></li>
+        <li><a href="/briefs">Briefs</a></li>
+        <li class="nav-item-dropdown">
+          <a href="/monitors" class="dropdown-trigger">Monitors <span class="chevron">▼</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="/media-monitors">Media</a></li>
+            <li><a href="/energy-monitors">Energy</a></li>
+            <li><a href="/climate-monitors">Climate</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-item-dropdown">
+      <a href="#" class="dropdown-trigger">Media <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/news">News</a></li>
+        <li><a href="/events">Events</a></li>
+      </ul>
+    </li>
+    <li class="nav-item-dropdown">
+      <a href="#" class="dropdown-trigger">Trackers <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/ifi-monitor">IFIs Tracker</a></li>
+        <li><a href="/ndc-tracker">NDC Tracker</a></li>
+      </ul>
+    </li>
+    <li><a href="/careers">Career</a></li>
+  </ul>
+  <div class="nav-end">
+    <a href="/contact" class="nav-cta">Contact Us</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div id="page-blog" class="page active">
+
+  <div class="page-hero">
+    <div class="ph-breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blogs">Blogs</a></div>
+  </div>
+
+  <article>
+    <header class="bd" style="padding-top:24px;padding-bottom:0">
+      <div class="bl-meta" id="bdDate"></div>
+      <h1 id="bdTitle"></h1>
+      <div class="bd-by">By <strong id="bdAuthor"></strong></div>
+    </header>
+    <figure class="bd-figure">
+      <img id="bdImg" src="data:," alt="">
+      <figcaption id="bdCaption"></figcaption>
+    </figure>
+    <div class="bd">
+      <div class="bd-body" id="bdBody"></div>
+      <div class="bd-author">
+        <div class="bl-meta">About the author</div>
+        <p id="bdBio"></p>
+      </div>
+    </div>
+  </article>
+
+  <section class="bd-related" id="bdRelated">
+    <div class="bd-related-head"><h2>More Blogs</h2><a href="/blogs">View all blogs →</a></div>
+    <div class="bl-grid" id="bdRelatedGrid"></div>
+  </section>
+
+  <footer class="v8-footer" style="margin-top:0">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand-name">Policy Research Institute for Equitable Development</div>
+        <p class="f-desc">An independent public interest think-tank based in Islamabad, Pakistan — developing
+          evidence-based research for a sustainable, equitable, and low-carbon future.</p>
+        <div class="f-contact">
+          <div class="fci"><span class="fci-icon">📍</span><span>Second Floor, Plot No. 5-N, Sitara Market, G-7
+              Markaz, Islamabad</span></div>
+          <div class="fci"><span class="fci-icon">📞</span><span>051-8440512</span></div>
+          <div class="fci"><span class="fci-icon">✉️</span><span>info@priedpk.org</span></div>
+        </div>
+      </div>
+      <div class="f-col">
+        <div class="f-col-h">Our Work</div>
+        <ul>
+          <li><a href="/studies">Research</a></li>
+          <li><a href="/#pillars">Collaboration</a></li>
+          <li><a href="/#pillars">Advocacy</a></li>
+          <li><a href="/#outreach">Outreach</a></li>
+          <li><a href="/energy-monitors">Energy Monitor</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="f-col-h">Focus Areas</div>
+        <ul>
+          <li><a href="/studies">Climate Justice</a></li>
+          <li><a href="/studies">Energy Transition</a></li>
+          <li><a href="/studies">Renewable Energy</a></li>
+          <li><a href="/studies">Coal Phaseout</a></li>
+          <li><a href="/studies">Green Finance</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="f-col-h">Networks</div>
+        <ul>
+          <li><a href="#">ACJCE</a></li>
+          <li><a href="#">PREC</a></li>
+          <li><a href="#">APMDD</a></li>
+          <li><a href="#">GCEN</a></li>
+          <li><a href="/studies">All Publications</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p>© 2025 PRIED · Islamabad, Pakistan</p>
+      <div class="f-soc"><a href="https://twitter.com/priedpk" class="fsb">𝕏</a><a
+          href="https://pk.linkedin.com/company/priedpk" class="fsb">in</a><a href="#" class="fsb">f</a></div>
+    </div>
+  </footer>
+</div>
+
+<script src="/assets/data.js?v=6" defer></script>
+<script src="/assets/blogs-data.js?v=1" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
+<script>
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const blogUrl = slug => '/blogs/detail?slug=' + encodeURIComponent(slug);
+  // The card text is the blog's opening paragraph; CSS cuts it off after three lines
+  const excerpt = b => (b.body.find(p => !p.startsWith('## ')) || '').replace(/<[^>]+>/g, '');
+  const sorted = () => Object.keys(BLOGS).sort((a, b) => BLOGS[b].date.localeCompare(BLOGS[a].date));
+  function card(slug, cls, tag) {
+    const b = BLOGS[slug];
+    return `<a class="bl-card ${cls || ''}" href="${blogUrl(slug)}">
+      <div class="bl-card-img"><img src="${esc(b.image)}" alt="${esc(b.imageAlt)}" loading="lazy"></div>
+      <div class="bl-card-body">
+        <div class="bl-meta">${esc(fmtDate(b.date))} · ${esc(b.author)}</div>
+        <${tag}>${esc(b.title)}</${tag}>
+        <p>${esc(excerpt(b))}</p>
+        <span class="bl-more">Read blog →</span>
+      </div>
+    </a>`;
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    // Unknown or missing slug falls back to the newest post
+    const slugs = sorted();
+    const requested = new URLSearchParams(location.search).get('slug');
+    const slug = slugs.includes(requested) ? requested : slugs[0];
+    const b = BLOGS[slug];
+    if (!b) return;
+    document.title = b.title + ' — PRIED';
+    document.querySelector('meta[name="description"]').content = b.summary;
+    const set = (id, text) => { document.getElementById(id).textContent = text; };
+    set('bdDate', 'Blog · ' + fmtDate(b.date));
+    set('bdTitle', b.title);
+    set('bdAuthor', b.author);
+    set('bdCaption', b.imageCaption || '');
+    set('bdBio', b.authorBio);
+    const img = document.getElementById('bdImg');
+    img.src = b.image;
+    img.alt = b.imageAlt;
+    // Body strings are our own trusted HTML (they may contain <em>)
+    document.getElementById('bdBody').innerHTML = b.body.map(p => p.startsWith('## ') ? '<h2>' + p.slice(3) + '</h2>' : '<p>' + p + '</p>').join('');
+    const others = slugs.filter(s => s !== slug).slice(0, 3);
+    if (others.length) document.getElementById('bdRelatedGrid').innerHTML = others.map(s => card(s, '', 'h3')).join('');
+    else document.getElementById('bdRelated').style.display = 'none';
+  });
+</script>
+</body>
+
+</html>

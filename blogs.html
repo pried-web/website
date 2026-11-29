@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blogs — PRIED</title>
+<meta name="description" content="Field notes and commentary from the PRIED team on energy transition, climate justice and equitable development in Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/mono.png">
+<link rel="apple-touch-icon" href="/mono.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+  /* ── BLOGS listing — page-scoped styles ── */
+  #page-blogs { overflow-x: hidden; }
+  .bl-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 48px 72px; }
+  @media (max-width: 800px) {
+    .bl-wrap { padding: 24px 20px 56px; }
+  }
+
+  .bl-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+  .bl-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+  .bl-card-img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--cream); }
+  .bl-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bl-card-body { display: flex; flex-direction: column; gap: 10px; padding: 22px; flex: 1; }
+  .bl-meta { font-family: 'Courier Prime', monospace; font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--b); }
+  .bl-card h2, .bl-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; line-height: 1.2; color: var(--ink); margin: 0; }
+  .bl-card p { font-size: .88rem; line-height: 1.65; color: var(--mid); margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .bl-more { margin-top: auto; padding-top: 6px; font-size: .82rem; font-weight: 600; color: var(--b); }
+  .bl-grid { display: grid; grid-template-columns: repeat(auto-fill, 316px); gap: 28px; }
+  @media (max-width: 680px) { .bl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">
+    <a href="/" style="display:flex;align-items:center;"><img class="nav-logo" src="/Pried Logo Blue-01.png" alt="PRIED Logo"></a>
+  </div>
+  <ul class="nav-links">
+    <li class="nav-item-dropdown">
+      <a href="/#about" class="dropdown-trigger">About Us <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/team">Team</a></li>
+      </ul>
+    </li>
+    <li><a href="/#pillars">Our Work</a></li>
+    <li class="nav-item-dropdown">
+      <a href="/studies" class="dropdown-trigger">Publications <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/studies">Studies</a></li>
+        <li><a href="/briefs">Briefs</a></li>
+        <li class="nav-item-dropdown">
+          <a href="/monitors" class="dropdown-trigger">Monitors <span class="chevron">▼</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="/media-monitors">Media</a></li>
+            <li><a href="/energy-monitors">Energy</a></li>
+            <li><a href="/climate-monitors">Climate</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-item-dropdown">
+      <a href="#" class="dropdown-trigger">Media <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/news">News</a></li>
+        <li><a href="/events">Events</a></li>
+      </ul>
+    </li>
+    <li class="nav-item-dropdown">
+      <a href="#" class="dropdown-trigger">Trackers <span class="chevron">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/ifi-monitor">IFIs Tracker</a></li>
+        <li><a href="/ndc-tracker">NDC Tracker</a></li>
+      </ul>
+    </li>
+    <li><a href="/careers">Career</a></li>
+  </ul>
+  <div class="nav-end">
+    <a href="/contact" class="nav-cta">Contact Us</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div id="page-blogs" class="page active">
+
+  <div class="page-hero">
+    <div class="ph-breadcrumb"><a href="/">Home</a> <span>/</span> Blogs</div>
+    <div class="ph-label">Media · Blogs</div>
+    <h1>Our <em>Blogs</em></h1>
+    <p>Field notes and commentary from the PRIED team on energy transition, climate justice and equitable development in Pakistan.</p>
+  </div>
+
+  <main class="bl-wrap">
+    <div class="bl-grid" id="blGrid"></div>
+  </main>
+
+  <footer class="v8-footer" style="margin-top:0">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand-name">Policy Research Institute for Equitable Development</div>
+        <p class="f-desc">An independent public interest think-tank based in Islamabad, Pakistan — developing
+          evidence-based research for a sustainable, equitable, and low-carbon future.</p>
+        <div class="f-contact">
+          <div class="fci"><span class="fci-icon">📍</span><span>Second Floor, Plot No. 5-N, Sitara Market, G-7
+              Markaz, Islamabad</span></div>
+          <div class="fci"><span class="fci-icon">📞</span><span>051-8440512</span></div>
+          <div class="fci"><span class="fci-icon">✉️</span><span>info@priedpk.org</span></div>
+        </div>
+      </div>
+      <div class="f-col">
+        <div class="f-col-h">Our Work</div>
+        <ul>
+          <li><a href="/studies">Research</a></li>
+          <li><a href="/#pillars">Collaboration</a></li>
+          <li><a href="/#pillars">Advocacy</a></li>
+          <li><a href="/#outreach">Outreach</a></li>
+          <li><a href="/energy-monitors">Energy Monitor</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="f-col-h">Focus Areas</div>
+        <ul>
+          <li><a href="/studies">Climate Justice</a></li>
+          <li><a href="/studies">Energy Transition</a></li>
+          <li><a href="/studies">Renewable Energy</a></li>
+          <li><a href="/studies">Coal Phaseout</a></li>
+          <li><a href="/studies">Green Finance</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="f-col-h">Networks</div>
+        <ul>
+          <li><a href="#">ACJCE</a></li>
+          <li><a href="#">PREC</a></li>
+          <li><a href="#">APMDD</a></li>
+          <li><a href="#">GCEN</a></li>
+          <li><a href="/studies">All Publications</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p>© 2025 PRIED · Islamabad, Pakistan</p>
+      <div class="f-soc"><a href="https://twitter.com/priedpk" class="fsb">𝕏</a><a
+          href="https://pk.linkedin.com/company/priedpk" class="fsb">in</a><a href="#" class="fsb">f</a></div>
+    </div>
+  </footer>
+</div>
+
+<script src="/assets/data.js?v=6" defer></script>
+<script src="/assets/blogs-data.js?v=1" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
+<script>
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const blogUrl = slug => '/blogs/detail?slug=' + encodeURIComponent(slug);
+  // The card text is the blog's opening paragraph; CSS cuts it off after three lines
+  const excerpt = b => (b.body.find(p => !p.startsWith('## ')) || '').replace(/<[^>]+>/g, '');
+  const sorted = () => Object.keys(BLOGS).sort((a, b) => BLOGS[b].date.localeCompare(BLOGS[a].date));
+  function card(slug, cls, tag) {
+    const b = BLOGS[slug];
+    return `<a class="bl-card ${cls || ''}" href="${blogUrl(slug)}">
+      <div class="bl-card-img"><img src="${esc(b.image)}" alt="${esc(b.imageAlt)}" loading="lazy"></div>
+      <div class="bl-card-body">
+        <div class="bl-meta">${esc(fmtDate(b.date))} · ${esc(b.author)}</div>
+        <${tag}>${esc(b.title)}</${tag}>
+        <p>${esc(excerpt(b))}</p>
+        <span class="bl-more">Read blog →</span>
+      </div>
+    </a>`;
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    const slugs = sorted();
+    document.getElementById('blGrid').innerHTML = slugs.map(s => card(s, '', 'h2')).join('');
+  });
+</script>
+</body>
+
+</html>
